@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peer Support Community - CalmCloud</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header / Navigation -->
+    <header class="header">
+        <nav class="nav">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <i class="fas fa-brain"></i>
+                    <span>CalmCloud</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="resources.html" class="nav-link">Resources</a></li>
+                    <li><a href="forum.html" class="nav-link active">Community</a></li>
+                    <li><a href="assessment.html" class="nav-link">Assessment</a></li>
+                    <li><a href="chat.html" class="nav-link">AI Support</a></li>
+                    <li><a href="login.html" class="nav-link login-btn">Login</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Forum Hero Section -->
+    <section class="forum-hero">
+        <div class="container">
+            <div class="forum-hero-content">
+                <h1>Peer Support Community</h1>
+                <p>Connect with others, share experiences, and find support in a safe, moderated environment. Our community is guided by trained student volunteers and mental health professionals.</p>
+                <div class="community-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">1,247</div>
+                        <div class="stat-label">Active Members</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">3,892</div>
+                        <div class="stat-label">Support Posts</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">24/7</div>
+                        <div class="stat-label">Moderated</div>
+                    </div>
+                </div>
+                <div class="hero-actions">
+                    <button class="btn btn-primary btn-large" onclick="joinCommunity()">Join Community</button>
+                    <button class="btn btn-outline btn-large" onclick="browsePosts()">Browse Posts</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Guidelines -->
+    <section class="community-guidelines">
+        <div class="container">
+            <div class="guidelines-content">
+                <h2>Community Guidelines</h2>
+                <div class="guidelines-grid">
+                    <div class="guideline-item">
+                        <div class="guideline-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h3>Be Kind & Supportive</h3>
+                        <p>Treat everyone with respect and empathy. We're all here to support each other.</p>
+                    </div>
+                    <div class="guideline-item">
+                        <div class="guideline-icon">
+                            <i class="fas fa-user-secret"></i>
+                        </div>
+                        <h3>Respect Privacy</h3>
+                        <p>Don't share personal information. Use anonymous usernames and respect others' privacy.</p>
+                    </div>
+                    <div class="guideline-item">
+                        <div class="guideline-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>Stay Safe</h3>
+                        <p>Report concerning content. Our moderators are here to keep the community safe.</p>
+                    </div>
+                    <div class="guideline-item">
+                        <div class="guideline-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <h3>Share Constructively</h3>
+                        <p>Share experiences and coping strategies that might help others in similar situations.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Forum Categories -->
+    <section class="forum-categories">
+        <div class="container">
+            <h2 class="section-title">Discussion Categories</h2>
+            <div class="categories-grid">
+                <div class="category-card">
+                    <div class="category-header">
+                        <div class="category-icon" style="background: #007bff;">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="category-info">
+                            <h3>General Support</h3>
+                            <p>General mental health discussions and peer support</p>
+                        </div>
+                    </div>
+                    <div class="category-stats">
+                        <div class="stat">
+                            <span class="stat-number">124</span>
+                            <span class="stat-label">Posts</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">18</span>
+                            <span class="stat-label">Active Today</span>
+                        </div>
+                    </div>
+                    <div class="recent-activity">
+                        <div class="activity-item">
+                            <span class="activity-title">Feeling overwhelmed with college...</span>
+                            <span class="activity-time">2 hours ago</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-outline" onclick="viewCategory('general')">View Posts</button>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-header">
+                        <div class="category-icon" style="background: #28a745;">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <div class="category-info">
+                            <h3>Anxiety & Stress</h3>
+                            <p>Share coping strategies and support for anxiety</p>
+                        </div>
+                    </div>
+                    <div class="category-stats">
+                        <div class="stat">
+                            <span class="stat-number">89</span>
+                            <span class="stat-label">Posts</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">12</span>
+                            <span class="stat-label">Active Today</span>
+                        </div>
+                    </div>
+                    <div class="recent-activity">
+                        <div class="activity-item">
+                            <span class="activity-title">Breathing exercises that actually work</span>
+                            <span class="activity-time">4 hours ago</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-outline" onclick="viewCategory('anxiety')">View Posts</button>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-header">
+                        <div class="category-icon" style="background: #fd7e14;">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <div class="category-info">
+                            <h3>Academic Pressure</h3>
+                            <p>Study stress, exams, and academic concerns</p>
+                        </div>
+                    </div>
+                    <div class="category-stats">
+                        <div class="stat">
+                            <span class="stat-number">67</span>
+                            <span class="stat-label">Posts</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">8</span>
+                            <span class="stat-label">Active Today</span>
+                        </div>
+                    </div>
+                    <div class="recent-activity">
+                        <div class="activity-item">
+                            <span class="activity-title">How to manage exam anxiety?</span>
+                            <span class="activity-time">6 hours ago</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-outline" onclick="viewCategory('academic')">View Posts</button>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-header">
+                        <div class="category-icon" style="background: #6f42c1;">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="category-info">
+                            <h3>Relationships</h3>
+                            <p>Family, friends, and relationship support</p>
+                        </div>
+                    </div>
+                    <div class="category-stats">
+                        <div class="stat">
+                            <span class="stat-number">45</span>
+                            <span class="stat-label">Posts</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">5</span>
+                            <span class="stat-label">Active Today</span>
+                        </div>
+                    </div>
+                    <div class="recent-activity">
+                        <div class="activity-item">
+                            <span class="activity-title">Setting boundaries with family</span>
+                            <span class="activity-time">1 day ago</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-outline" onclick="viewCategory('relationships')">View Posts</button>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-header">
+                        <div class="category-icon" style="background: #20c997;">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <div class="category-info">
+                            <h3>Self-Care & Wellness</h3>
+                            <p>Wellness tips, self-care routines, and healthy habits</p>
+                        </div>
+                    </div>
+                    <div class="category-stats">
+                        <div class="stat">
+                            <span class="stat-number">78</span>
+                            <span class="stat-label">Posts</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">15</span>
+                            <span class="stat-label">Active Today</span>
+                        </div>
+                    </div>
+                    <div class="recent-activity">
+                        <div class="activity-item">
+                            <span class="activity-title">Morning routines that changed my life</span>
+                            <span class="activity-time">3 hours ago</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-outline" onclick="viewCategory('wellness')">View Posts</button>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-header">
+                        <div class="category-icon" style="background: #dc3545;">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="category-info">
+                            <h3>Crisis Support</h3>
+                            <p>Immediate support for mental health crises</p>
+                        </div>
+                    </div>
+                    <div class="category-stats">
+                        <div class="stat">
+                            <span class="stat-number">23</span>
+                            <span class="stat-label">Posts</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">24/7</span>
+                            <span class="stat-label">Monitored</span>
+                        </div>
+                    </div>
+                    <div class="recent-activity">
+                        <div class="activity-item">
+                            <span class="activity-title">Resources for immediate help</span>
+                            <span class="activity-time">5 hours ago</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-danger" onclick="viewCategory('crisis')">Get Support</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recent Posts -->
+    <section class="recent-posts">
+        <div class="container">
+            <div class="posts-header">
+                <h2 class="section-title">Recent Discussions</h2>
+                <button class="btn btn-primary" onclick="createPost()">
+                    <i class="fas fa-plus"></i>
+                    New Post
+                </button>
+            </div>
+            <div class="posts-list">
+                <div class="post-card">
+                    <div class="post-header">
+                        <div class="post-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="post-info">
+                            <h4>Anonymous Student</h4>
+                            <span class="post-time">2 hours ago</span>
+                            <span class="post-category">General Support</span>
+                        </div>
+                    </div>
+                    <div class="post-content">
+                        <h3>Feeling overwhelmed with everything</h3>
+                        <p>I've been struggling to keep up with my coursework and feeling really anxious about the future. Does anyone have advice on managing overwhelming feelings?</p>
+                    </div>
+                    <div class="post-stats">
+                        <span class="stat">
+                            <i class="fas fa-comments"></i>
+                            12 replies
+                        </span>
+                        <span class="stat">
+                            <i class="fas fa-heart"></i>
+                            8 helpful
+                        </span>
+                    </div>
+                    <button class="btn btn-outline" onclick="viewPost(1)">View Discussion</button>
+                </div>
+
+                <div class="post-card">
+                    <div class="post-header">
+                        <div class="post-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="post-info">
+                            <h4>Wellness Warrior</h4>
+                            <span class="post-time">4 hours ago</span>
+                            <span class="post-category">Self-Care</span>
+                        </div>
+                    </div>
+                    <div class="post-content">
+                        <h3>Breathing exercises that actually work</h3>
+                        <p>I wanted to share some breathing techniques that have really helped me manage anxiety. The 4-7-8 technique has been a game-changer for me...</p>
+                    </div>
+                    <div class="post-stats">
+                        <span class="stat">
+                            <i class="fas fa-comments"></i>
+                            7 replies
+                        </span>
+                        <span class="stat">
+                            <i class="fas fa-heart"></i>
+                            15 helpful
+                        </span>
+                    </div>
+                    <button class="btn btn-outline" onclick="viewPost(2)">View Discussion</button>
+                </div>
+
+                <div class="post-card">
+                    <div class="post-header">
+                        <div class="post-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="post-info">
+                            <h4>Study Buddy</h4>
+                            <span class="post-time">6 hours ago</span>
+                            <span class="post-category">Academic Pressure</span>
+                        </div>
+                    </div>
+                    <div class="post-content">
+                        <h3>How to manage exam anxiety?</h3>
+                        <p>With finals coming up, I'm getting really anxious about exams. My mind goes blank during tests even though I know the material. Any tips?</p>
+                    </div>
+                    <div class="post-stats">
+                        <span class="stat">
+                            <i class="fas fa-comments"></i>
+                            9 replies
+                        </span>
+                        <span class="stat">
+                            <i class="fas fa-heart"></i>
+                            6 helpful
+                        </span>
+                    </div>
+                    <button class="btn btn-outline" onclick="viewPost(3)">View Discussion</button>
+                </div>
+            </div>
+            <div class="posts-pagination">
+                <button class="btn btn-outline">Load More Posts</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Moderator Team -->
+    <section class="moderator-team">
+        <div class="container">
+            <h2 class="section-title">Our Moderation Team</h2>
+            <p class="section-subtitle">Trained volunteers and professionals ensure a safe, supportive environment</p>
+            <div class="moderators-grid">
+                <div class="moderator-card">
+                    <div class="moderator-icon">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <h3>Student Volunteers</h3>
+                    <p>Trained peer supporters who understand student experiences</p>
+                    <div class="moderator-stats">
+                        <span>12 Active Volunteers</span>
+                    </div>
+                </div>
+                <div class="moderator-card">
+                    <div class="moderator-icon">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <h3>Mental Health Professionals</h3>
+                    <p>Licensed counselors providing expert guidance and crisis intervention</p>
+                    <div class="moderator-stats">
+                        <span>5 Licensed Professionals</span>
+                    </div>
+                </div>
+                <div class="moderator-card">
+                    <div class="moderator-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>24/7 Monitoring</h3>
+                    <p>Round-the-clock moderation to ensure safety and appropriate content</p>
+                    <div class="moderator-stats">
+                        <span>Always Available</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Emergency Support -->
+    <section class="emergency-section">
+        <div class="container">
+            <div class="emergency-content">
+                <div class="emergency-icon">
+                    <i class="fas fa-phone-alt"></i>
+                </div>
+                <h2>Need Immediate Help?</h2>
+                <p>If you're experiencing a mental health crisis, please reach out immediately.</p>
+                <div class="emergency-contacts">
+                    <div class="contact-item">
+                        <strong>National Crisis Helpline:</strong>
+                        <a href="tel:9152987821" class="emergency-number">9152987821</a>
+                        <span>(Vandrevala Foundation - 24/7)</span>
+                    </div>
+                </div>
+                <a href="emergency.html" class="btn btn-danger btn-large">Get Emergency Support</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="resources.html">Resources</a></li>
+                        <li><a href="assessment.html">Assessment</a></li>
+                        <li><a href="chat.html">AI Support</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Community Categories</h3>
+                    <ul>
+                        <li><a href="#" onclick="viewCategory('general')">General Support</a></li>
+                        <li><a href="#" onclick="viewCategory('anxiety')">Anxiety & Stress</a></li>
+                        <li><a href="#" onclick="viewCategory('academic')">Academic Pressure</a></li>
+                        <li><a href="#" onclick="viewCategory('wellness')">Self-Care</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Need Help Now?</h3>
+                    <p><strong>India Helpline:</strong> 9152987821</p>
+                    <a href="emergency.html" class="help-link">Emergency Support</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 CalmCloud | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        function joinCommunity() {
+            window.location.href = 'register.html';
+        }
+
+        function browsePosts() {
+            document.querySelector('.recent-posts').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function viewCategory(category) {
+            alert(`Viewing ${category} category posts...`);
+        }
+
+        function createPost() {
+            alert('Opening post creation form...');
+        }
+
+        function viewPost(postId) {
+            alert(`Viewing post ${postId}...`);
+        }
+    </script>
+</body>
+</html>

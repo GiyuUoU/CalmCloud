@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mental Health Screening - CalmCloud</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="screening-container">
+        <div class="screening-header">
+            <div class="logo">
+                <i class="fas fa-brain"></i>
+                <span>CalmCloud</span>
+            </div>
+            <a href="index.html" class="back-link">
+                <i class="fas fa-arrow-left"></i> Back to Home
+            </a>
+        </div>
+
+        <!-- Screening Selection -->
+        <div class="screening-selection" id="screeningSelection">
+            <div class="container">
+                <h1>Mental Health Assessment</h1>
+                <p class="subtitle">Choose an evidence-based screening tool to assess your mental health</p>
+                
+                <div class="screening-options">
+                    <div class="screening-option" onclick="startScreening('phq9')">
+                        <div class="option-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h3>PHQ-9 Depression Screening</h3>
+                        <p>Assess depression symptoms over the past two weeks</p>
+                        <div class="option-meta">
+                            <span><i class="fas fa-clock"></i> 3-5 minutes</span>
+                            <span><i class="fas fa-list"></i> 9 questions</span>
+                        </div>
+                        <button class="btn btn-primary">Start Assessment</button>
+                    </div>
+                    
+                    <div class="screening-option" onclick="startScreening('gad7')">
+                        <div class="option-icon">
+                            <i class="fas fa-heart-pulse"></i>
+                        </div>
+                        <h3>GAD-7 Anxiety Screening</h3>
+                        <p>Measure generalized anxiety disorder symptoms</p>
+                        <div class="option-meta">
+                            <span><i class="fas fa-clock"></i> 2-4 minutes</span>
+                            <span><i class="fas fa-list"></i> 7 questions</span>
+                        </div>
+                        <button class="btn btn-primary">Start Assessment</button>
+                    </div>
+                    
+                    <div class="screening-option" onclick="startScreening('wellness')">
+                        <div class="option-icon">
+                            <i class="fas fa-sun"></i>
+                        </div>
+                        <h3>Daily Wellness Check</h3>
+                        <p>Quick daily mood and wellness tracking</p>
+                        <div class="option-meta">
+                            <span><i class="fas fa-clock"></i> 1-2 minutes</span>
+                            <span><i class="fas fa-list"></i> 4 questions</span>
+                        </div>
+                        <button class="btn btn-secondary">Daily Check-in</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Screening Form -->
+        <div class="screening-form" id="screeningForm" style="display: none;">
+            <div class="container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                
+                <div class="screening-content">
+                    <h2 id="screeningTitle"></h2>
+                    <p id="screeningDescription"></p>
+                    
+                    <div class="question-container" id="questionContainer">
+                        <!-- Questions will be loaded here -->
+                    </div>
+                    
+                    <div class="screening-navigation">
+                        <button class="btn btn-outline" id="prevBtn" onclick="previousQuestion()" disabled>Previous</button>
+                        <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">Next</button>
+                        <button class="btn btn-success" id="submitBtn" onclick="submitScreening()" style="display: none;">Submit Assessment</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results -->
+        <div class="screening-results" id="screeningResults" style="display: none;">
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="resources.html" class="nav-link">Resources</a></li>
+                <li><a href="forum.html" class="nav-link">Community</a></li>
+                <li><a href="assessment.html" class="nav-link">Assessment</a></li>
+                <li><a href="screening.html" class="nav-link active">Screening</a></li>
+                <li><a href="chat.html" class="nav-link">AI Support</a></li>
+                <li><a href="login.html" class="nav-link login-btn">Login</a></li>
+            </ul>
+            <div class="container">
+                <div class="results-content">
+                    <div class="results-header">
+                        <i class="fas fa-check-circle"></i>
+                        <h2>Assessment Complete</h2>
+                    </div>
+                    
+                    <div class="score-display">
+                        <div class="score-circle">
+                            <span id="scoreValue">0</span>
+                            <small>Total Score</small>
+                        </div>
+                        <div class="severity-level">
+                            <span id="severityLevel">Minimal</span>
+                            <p id="severityDescription">Your responses suggest minimal symptoms.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="recommendations">
+                        <h3>Recommendations</h3>
+                        <div id="recommendationsContent">
+                            <!-- Recommendations will be loaded here -->
+                        </div>
+                    </div>
+                    
+                    <div class="next-steps">
+                        <h3>Next Steps</h3>
+                        <div class="action-buttons">
+                            <button class="btn btn-primary" onclick="bookAppointment()">
+                                <i class="fas fa-calendar"></i> Book Counselor Appointment
+                            </button>
+                            <button class="btn btn-secondary" onclick="openChat()">
+                                <i class="fas fa-comments"></i> Chat with AI Support
+                            </button>
+                            <button class="btn btn-outline" onclick="viewResources()">
+                                <i class="fas fa-book"></i> View Resources
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="results-actions">
+                        <button class="btn btn-outline" onclick="retakeScreening()">Take Another Assessment</button>
+                        <button class="btn btn-outline" onclick="window.location.href='dashboard.html'">View Dashboard</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentScreeningType = '';
+        let questions = [];
+        let currentQuestionIndex = 0;
+        let responses = [];
+
+        // Get screening type from URL parameter
+        const urlParams = new URLSearchParams(window.location.search);
+        const screeningType = urlParams.get('type');
+        
+        if (screeningType) {
+            startScreening(screeningType);
+        }
+
+        async function startScreening(type) {
+            currentScreeningType = type;
+            
+            try {
+                const response = await fetch(`http://localhost:8000/api/screening/${type}/questions`);
+                const data = await response.json();
+                
+                questions = data.questions;
+                document.getElementById('screeningTitle').textContent = data.title;
+                document.getElementById('screeningDescription').textContent = data.description;
+                
+                document.getElementById('screeningSelection').style.display = 'none';
+                document.getElementById('screeningForm').style.display = 'block';
+                
+                currentQuestionIndex = 0;
+                responses = [];
+                showQuestion();
+            } catch (error) {
+                console.error('Error loading screening:', error);
+                alert('Failed to load screening questions. Please try again.');
+            }
+        }
+
+        function showQuestion() {
+            const question = questions[currentQuestionIndex];
+            const container = document.getElementById('questionContainer');
+            
+            container.innerHTML = `
+                <div class="question">
+                    <h3>Question ${currentQuestionIndex + 1} of ${questions.length}</h3>
+                    <p class="question-text">${question.question}</p>
+                    <div class="answer-options">
+                        ${question.options.map((option, index) => `
+                            <label class="radio-option">
+                                <input type="radio" name="answer" value="${index}" onchange="selectAnswer(${index})">
+                                <span class="radio-custom"></span>
+                                <span class="option-text">${option}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+            
+            updateProgress();
+            updateNavigation();
+        }
+
+        function selectAnswer(value) {
+            responses[currentQuestionIndex] = {
+                question_id: currentQuestionIndex + 1,
+                response: value
+            };
+            
+            document.getElementById('nextBtn').disabled = false;
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < questions.length - 1) {
+                currentQuestionIndex++;
+                showQuestion();
+            }
+        }
+
+        function previousQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                showQuestion();
+            }
+        }
+
+        function updateProgress() {
+            const progress = ((currentQuestionIndex + 1) / questions.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+        }
+
+        function updateNavigation() {
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const submitBtn = document.getElementById('submitBtn');
+            
+            prevBtn.disabled = currentQuestionIndex === 0;
+            
+            if (currentQuestionIndex === questions.length - 1) {
+                nextBtn.style.display = 'none';
+                submitBtn.style.display = 'inline-block';
+            } else {
+                nextBtn.style.display = 'inline-block';
+                submitBtn.style.display = 'none';
+            }
+            
+            nextBtn.disabled = !responses[currentQuestionIndex];
+        }
+
+        async function submitScreening() {
+            try {
+                const submissionData = {
+                    screening_type: currentScreeningType.toUpperCase(),
+                    responses: responses
+                };
+                
+                const response = await fetch('http://localhost:8000/api/screening/submit', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${localStorage.getItem('authToken')}`
+                    },
+                    body: JSON.stringify(submissionData)
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok) {
+                    showResults(result);
+                } else {
+                    alert(result.detail || 'Failed to submit screening');
+                }
+            } catch (error) {
+                console.error('Error submitting screening:', error);
+                alert('Failed to submit screening. Please try again.');
+            }
+        }
+
+        function showResults(result) {
+            document.getElementById('screeningForm').style.display = 'none';
+            document.getElementById('screeningResults').style.display = 'block';
+            
+            document.getElementById('scoreValue').textContent = result.total_score;
+            document.getElementById('severityLevel').textContent = result.severity_level;
+            document.getElementById('recommendationsContent').innerHTML = `<p>${result.recommendations}</p>`;
+            
+            // Set severity description and color
+            const severityElement = document.querySelector('.severity-level');
+            switch (result.severity_level.toLowerCase()) {
+                case 'minimal':
+                    severityElement.style.color = '#28a745';
+                    break;
+                case 'mild':
+                    severityElement.style.color = '#ffc107';
+                    break;
+                case 'moderate':
+                    severityElement.style.color = '#fd7e14';
+                    break;
+                case 'severe':
+                    severityElement.style.color = '#dc3545';
+                    break;
+            }
+        }
+
+        function retakeScreening() {
+            document.getElementById('screeningResults').style.display = 'none';
+            document.getElementById('screeningSelection').style.display = 'block';
+        }
+
+        function bookAppointment() {
+            window.location.href = 'appointments.html';
+        }
+
+        function openChat() {
+            window.location.href = 'chat.html';
+        }
+
+        function viewResources() {
+            window.location.href = 'resources.html';
+        }
+    </script>
+</body>
+</html>

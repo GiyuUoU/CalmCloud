@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mental Health Assessment Tools - CalmCloud</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header / Navigation -->
+    <header class="header">
+        <nav class="nav">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <i class="fas fa-brain"></i>
+                    <span>CalmCloud</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="resources.html" class="nav-link">Resources</a></li>
+                    <li><a href="forum.html" class="nav-link">Community</a></li>
+                    <li><a href="assessment.html" class="nav-link active">Assessment</a></li>
+                    <li><a href="chat.html" class="nav-link">AI Support</a></li>
+                    <li><a href="login.html" class="nav-link login-btn">Login</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Assessment Hero Section -->
+    <section class="assessment-hero">
+        <div class="container">
+            <div class="assessment-hero-content">
+                <h1>Mental Health Assessment Tools</h1>
+                <p>Evidence-based screening tools to help identify and address mental health concerns early. All assessments are confidential and provide personalized recommendations.</p>
+                <div class="assessment-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">3</div>
+                        <div class="stat-label">Assessment Types</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">5-10</div>
+                        <div class="stat-label">Minutes Each</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">Confidential</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Assessment Tools Grid -->
+    <section class="assessment-tools">
+        <div class="container">
+            <div class="assessment-grid">
+                <!-- PHQ-9 Depression Screening -->
+                <div class="assessment-card featured">
+                    <div class="assessment-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <div class="assessment-badge">Most Popular</div>
+                    <h3>PHQ-9 Depression Screening</h3>
+                    <p>Standardized tool to assess depression symptoms over the past two weeks. Widely used by healthcare professionals worldwide.</p>
+                    <div class="assessment-details">
+                        <div class="detail-item">
+                            <i class="fas fa-clock"></i>
+                            <span>3-5 minutes</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-list"></i>
+                            <span>9 questions</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-chart-bar"></i>
+                            <span>Severity scoring</span>
+                        </div>
+                    </div>
+                    <div class="assessment-info">
+                        <h4>What it measures:</h4>
+                        <ul>
+                            <li>Mood and interest levels</li>
+                            <li>Sleep and appetite changes</li>
+                            <li>Energy and concentration</li>
+                            <li>Self-worth and thoughts</li>
+                        </ul>
+                    </div>
+                    <button class="btn btn-primary btn-large" onclick="startPHQ9()">Start PHQ-9 Assessment</button>
+                </div>
+
+                <!-- GAD-7 Anxiety Screening -->
+                <div class="assessment-card">
+                    <div class="assessment-icon">
+                        <i class="fas fa-heart-pulse"></i>
+                    </div>
+                    <h3>GAD-7 Anxiety Screening</h3>
+                    <p>Reliable measure for generalized anxiety disorder symptoms and overall anxiety levels.</p>
+                    <div class="assessment-details">
+                        <div class="detail-item">
+                            <i class="fas fa-clock"></i>
+                            <span>2-4 minutes</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-list"></i>
+                            <span>7 questions</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-chart-bar"></i>
+                            <span>Anxiety levels</span>
+                        </div>
+                    </div>
+                    <div class="assessment-info">
+                        <h4>What it measures:</h4>
+                        <ul>
+                            <li>Worry and nervousness</li>
+                            <li>Restlessness and irritability</li>
+                            <li>Fear and panic symptoms</li>
+                            <li>Physical anxiety signs</li>
+                        </ul>
+                    </div>
+                    <button class="btn btn-primary btn-large" onclick="startGAD7()">Start GAD-7 Assessment</button>
+                </div>
+
+                <!-- Daily Wellness Check -->
+                <div class="assessment-card wellness">
+                    <div class="assessment-icon">
+                        <i class="fas fa-sun"></i>
+                    </div>
+                    <div class="assessment-badge wellness-badge">Daily Check</div>
+                    <h3>Daily Wellness Check</h3>
+                    <p>Quick daily mood and wellness tracking for ongoing self-awareness and mental health monitoring.</p>
+                    <div class="assessment-details">
+                        <div class="detail-item">
+                            <i class="fas fa-clock"></i>
+                            <span>1-2 minutes</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-list"></i>
+                            <span>4 questions</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-calendar"></i>
+                            <span>Daily tracking</span>
+                        </div>
+                    </div>
+                    <div class="assessment-info">
+                        <h4>What it tracks:</h4>
+                        <ul>
+                            <li>Current mood state</li>
+                            <li>Stress levels</li>
+                            <li>Sleep quality</li>
+                            <li>Overall well-being</li>
+                        </ul>
+                    </div>
+                    <button class="btn btn-secondary btn-large" onclick="startWellnessCheck()">Daily Check-in</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Assessment Process -->
+    <section class="assessment-process">
+        <div class="container">
+            <h2 class="section-title">How Our Assessments Work</h2>
+            <div class="process-steps">
+                <div class="process-step">
+                    <div class="step-icon">
+                        <i class="fas fa-clipboard-list"></i>
+                    </div>
+                    <h3>1. Choose Assessment</h3>
+                    <p>Select the assessment tool that best fits your current needs and concerns.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-icon">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <h3>2. Answer Questions</h3>
+                    <p>Respond honestly to evidence-based questions about your recent experiences.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>3. Get Results</h3>
+                    <p>Receive your personalized results with severity levels and recommendations.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-icon">
+                        <i class="fas fa-route"></i>
+                    </div>
+                    <h3>4. Take Action</h3>
+                    <p>Follow personalized recommendations including resources, support, or professional help.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Privacy & Confidentiality -->
+    <section class="assessment-privacy">
+        <div class="container">
+            <div class="privacy-content">
+                <div class="privacy-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h2>Your Privacy is Protected</h2>
+                <div class="privacy-features">
+                    <div class="privacy-item">
+                        <i class="fas fa-lock"></i>
+                        <div>
+                            <h4>Completely Confidential</h4>
+                            <p>Your assessment results are private and secure. Only you can access your data.</p>
+                        </div>
+                    </div>
+                    <div class="privacy-item">
+                        <i class="fas fa-user-secret"></i>
+                        <div>
+                            <h4>Anonymous Option</h4>
+                            <p>Take assessments without creating an account for complete anonymity.</p>
+                        </div>
+                    </div>
+                    <div class="privacy-item">
+                        <i class="fas fa-database"></i>
+                        <div>
+                            <h4>Secure Storage</h4>
+                            <p>All data is encrypted and stored securely following healthcare privacy standards.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Emergency Support -->
+    <section class="emergency-section">
+        <div class="container">
+            <div class="emergency-content">
+                <div class="emergency-icon">
+                    <i class="fas fa-phone-alt"></i>
+                </div>
+                <h2>Need Immediate Help?</h2>
+                <p>If you're experiencing a mental health crisis or having thoughts of self-harm, please reach out immediately.</p>
+                <div class="emergency-contacts">
+                    <div class="contact-item">
+                        <strong>National Crisis Helpline:</strong>
+                        <a href="tel:9152987821" class="emergency-number">9152987821</a>
+                        <span>(Vandrevala Foundation - 24/7)</span>
+                    </div>
+                </div>
+                <a href="emergency.html" class="btn btn-danger btn-large">Get Emergency Support</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="resources.html">Resources</a></li>
+                        <li><a href="forum.html">Community</a></li>
+                        <li><a href="chat.html">AI Support</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Assessment Tools</h3>
+                    <ul>
+                        <li><a href="#" onclick="startPHQ9()">PHQ-9 Depression</a></li>
+                        <li><a href="#" onclick="startGAD7()">GAD-7 Anxiety</a></li>
+                        <li><a href="#" onclick="startWellnessCheck()">Daily Wellness</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Need Help Now?</h3>
+                    <p><strong>India Helpline:</strong> 9152987821</p>
+                    <a href="emergency.html" class="help-link">Emergency Support</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 CalmCloud | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        function startPHQ9() {
+            window.location.href = 'screening.html?type=phq9';
+        }
+        
+        function startGAD7() {
+            window.location.href = 'screening.html?type=gad7';
+        }
+        
+        function startWellnessCheck() {
+            window.location.href = 'screening.html?type=wellness';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Psychoeducational Resources - CalmCloud</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header / Navigation -->
+    <header class="header">
+        <nav class="nav">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <i class="fas fa-brain"></i>
+                    <span>CalmCloud</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="resources.html" class="nav-link active">Resources</a></li>
+                    <li><a href="forum.html" class="nav-link">Community</a></li>
+                    <li><a href="assessment.html" class="nav-link">Assessment</a></li>
+                    <li><a href="chat.html" class="nav-link">AI Support</a></li>
+                    <li><a href="login.html" class="nav-link login-btn">Login</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Resources Hero Section -->
+    <section class="resources-hero">
+        <div class="container">
+            <div class="resources-hero-content">
+                <h1>Psychoeducational Resources</h1>
+                <p>Comprehensive mental health resources, exercises, and educational content available in multiple languages to support your wellness journey.</p>
+                <div class="resources-search">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search resources..." id="resourceSearch">
+                    </div>
+                    <div class="language-selector">
+                        <select id="languageSelect">
+                            <option value="en">English</option>
+                            <option value="hi">हिंदी</option>
+                            <option value="bn">বাংলা</option>
+                            <option value="ta">தமிழ்</option>
+                            <option value="te">తెలుగు</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resource Categories -->
+    <section class="resource-categories-section">
+        <div class="container">
+            <div class="category-tabs">
+                <button class="tab-btn active" onclick="showCategory('stress')" data-category="stress">
+                    <i class="fas fa-wind"></i>
+                    Stress Management
+                </button>
+                <button class="tab-btn" onclick="showCategory('anxiety')" data-category="anxiety">
+                    <i class="fas fa-heart-pulse"></i>
+                    Anxiety Help
+                </button>
+                <button class="tab-btn" onclick="showCategory('sleep')" data-category="sleep">
+                    <i class="fas fa-moon"></i>
+                    Sleep Hygiene
+                </button>
+                <button class="tab-btn" onclick="showCategory('academic')" data-category="academic">
+                    <i class="fas fa-graduation-cap"></i>
+                    Academic Pressure
+                </button>
+                <button class="tab-btn" onclick="showCategory('mindfulness')" data-category="mindfulness">
+                    <i class="fas fa-leaf"></i>
+                    Mindfulness
+                </button>
+                <button class="tab-btn" onclick="showCategory('relationships')" data-category="relationships">
+                    <i class="fas fa-users"></i>
+                    Relationships
+                </button>
+            </div>
+
+            <!-- Stress Management Resources -->
+            <div class="resources-grid" id="stress-resources">
+                <div class="resource-card interactive">
+                    <div class="resource-icon">
+                        <i class="fas fa-wind"></i>
+                    </div>
+                    <h3>5-Minute Breathing Exercise</h3>
+                    <p>Quick breathing technique to reduce immediate stress and anxiety</p>
+                    <div class="resource-meta">
+                        <span class="type">Interactive</span>
+                        <span class="duration">5 min</span>
+                        <span class="difficulty">Beginner</span>
+                    </div>
+                    <div class="resource-actions">
+                        <button class="btn btn-primary" onclick="startBreathingExercise()">Try Now</button>
+                        <button class="btn btn-outline" onclick="saveResource(this)">
+                            <i class="fas fa-bookmark"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-icon">
+                        <i class="fas fa-walking"></i>
+                    </div>
+                    <h3>Progressive Muscle Relaxation</h3>
+                    <p>Systematic tension and relaxation technique for full-body stress relief</p>
+                    <div class="resource-meta">
+                        <span class="type">Audio Guide</span>
+                        <span class="duration">15 min</span>
+                        <span class="difficulty">Beginner</span>
+                    </div>
+                    <div class="resource-actions">
+                        <button class="btn btn-primary" onclick="playAudio('pmr')">Listen</button>
+                        <button class="btn btn-outline" onclick="saveResource(this)">
+                            <i class="fas fa-bookmark"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>Cognitive Restructuring Guide</h3>
+                    <p>Learn to identify and challenge negative thought patterns</p>
+                    <div class="resource-meta">
+                        <span class="type">Guide</span>
+                        <span class="duration">Read</span>
+                        <span class="difficulty">Intermediate</span>
+                    </div>
+                    <div class="resource-actions">
+                        <button class="btn btn-primary" onclick="openGuide('cognitive')">Read Guide</button>
+                        <button class="btn btn-outline" onclick="saveResource(this)">
+                            <i class="fas fa-bookmark"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="resource-card video">
+                    <div class="resource-icon">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                    <h3>Stress Management Techniques</h3>
+                    <p>Video series on evidence-based stress reduction methods</p>
+                    <div class="resource-meta">
+                        <span class="type">Video</span>
+                        <span class="duration">20 min</span>
+                        <span class="difficulty">All Levels</span>
+                    </div>
+                    <div class="resource-actions">
+                        <button class="btn btn-primary" onclick="playVideo('stress-mgmt')">Watch</button>
+                        <button class="btn btn-outline" onclick="saveResource(this)">
+                            <i class="fas fa-bookmark"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Anxiety Help Resources -->
+            <div class="resources-grid" id="anxiety-resources">
+                <div class="resource-card interactive">
+                    <div class="resource-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Grounding Technique (5-4-3-2-1)</h3>
+                    <p>Sensory grounding exercise to manage anxiety and panic</p>
+                    <div class="resource-meta">
+                        <span class="type">Interactive</span>
+                        <span class="duration">3 min</span>
+                        <span class="difficulty">Beginner</span>
+                    </div>
+                    <div class="resource-actions">
+                        <button class="btn btn-primary" onclick="startGrounding()">Start Exercise</button>
+                        <button class="btn btn-outline" onclick="saveResource(this)">
+                            <i class="fas fa-bookmark"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3>Understanding Anxiety</h3>
+                    <p>Comprehensive guide to anxiety symptoms, causes, and management</p>
+                    <div class="resource-meta">
+                        <span class="type">Article</span>
+                        <span class="duration">10 min read</span>
+                        <span class="difficulty">All Levels</span>
+                    </div>
+                    <div class="resource-actions">
+                        <button class="btn btn-primary" onclick="openArticle('anxiety-guide')">Read</button>
+                        <button class="btn btn-outline" onclick="saveResource(this)">
+                            <i class="fas fa-bookmark"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sleep Hygiene Resources -->
+            <div class="resources-grid" id="sleep-resources">
+                <div class="resource-card">
+                    <div class="resource-icon">
+                        <i class="fas fa-bed"></i>
+                    </div>
+                    <h3>Sleep Hygiene Checklist</h3>
+                    <p>Evidence-based practices for better sleep quality</p>
+                    <div class="resource-meta">
+                        <span class="type">Checklist</span>
+                        <span class="duration">5 min</span>
+                        <span class="difficulty">Beginner</span>
+                    </div>
+                    <div class="resource-actions">
+                        <button class="btn btn-primary" onclick="openChecklist('sleep')">View Checklist</button>
+                        <button class="btn btn-outline" onclick="saveResource(this)">
+                            <i class="fas fa-bookmark"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="resource-card interactive">
+                    <div class="resource-icon">
+                        <i class="fas fa-moon"></i>
+                    </div>
+                    <h3>Bedtime Relaxation Routine</h3>
+                    <p>Guided relaxation to prepare your mind and body for sleep</p>
+                    <div class="resource-meta">
+                        <span class="type">Audio Guide</span>
+                        <span class="duration">12 min</span>
+                        <span class="difficulty">Beginner</span>
+                    </div>
+                    <div class="resource-actions">
+                        <button class="btn btn-primary" onclick="playAudio('bedtime')">Listen</button>
+                        <button class="btn btn-outline" onclick="saveResource(this)">
+                            <i class="fas fa-bookmark"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Academic Pressure Resources -->
+            <div class="resources-grid" id="academic-resources">
+                <div class="resource-card">
+                    <div class="resource-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>Time Management for Students</h3>
+                    <p>Effective strategies to manage academic workload and deadlines</p>
+                    <div class="resource-meta">
+                        <span class="type">Workshop</span>
+                        <span class="duration">25 min</span>
+                        <span class="difficulty">All Levels</span>
+                    </div>
+                    <div class="resource-actions">
+                        <button class="btn btn-primary" onclick="startWorkshop('time-mgmt')">Start Workshop</button>
+                        <button class="btn btn-outline" onclick="saveResource(this)">
+                            <i class="fas fa-bookmark"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-icon">
+                        <i class="fas fa-target"></i>
+                    </div>
+                    <h3>Exam Anxiety Toolkit</h3>
+                    <p>Comprehensive strategies for managing test anxiety and performance pressure</p>
+                    <div class="resource-meta">
+                        <span class="type">Toolkit</span>
+                        <span class="duration">15 min</span>
+                        <span class="difficulty">Intermediate</span>
+                    </div>
+                    <div class="resource-actions">
+                        <button class="btn btn-primary" onclick="openToolkit('exam-anxiety')">Open Toolkit</button>
+                        <button class="btn btn-outline" onclick="saveResource(this)">
+                            <i class="fas fa-bookmark"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mindfulness Resources -->
+            <div class="resources-grid" id="mindfulness-resources">
+                <div class="resource-card interactive">
+                    <div class="resource-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Mindful Walking Guide</h3>
+                    <p>Walking meditation to reduce stress and increase awareness</p>
+                    <div class="resource-meta">
+                        <span class="type">Interactive</span>
+                        <span class="duration">10 min</span>
+                        <span class="difficulty">Beginner</span>
+                    </div>
+                    <div class="resource-actions">
+                        <button class="btn btn-primary" onclick="startMindfulWalk()">Start Walk</button>
+                        <button class="btn btn-outline" onclick="saveResource(this)">
+                            <i class="fas fa-bookmark"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-icon">
+                        <i class="fas fa-om"></i>
+                    </div>
+                    <h3>Body Scan Meditation</h3>
+                    <p>Guided meditation for body awareness and relaxation</p>
+                    <div class="resource-meta">
+                        <span class="type">Audio Guide</span>
+                        <span class="duration">18 min</span>
+                        <span class="difficulty">Beginner</span>
+                    </div>
+                    <div class="resource-actions">
+                        <button class="btn btn-primary" onclick="playAudio('body-scan')">Listen</button>
+                        <button class="btn btn-outline" onclick="saveResource(this)">
+                            <i class="fas fa-bookmark"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Relationships Resources -->
+            <div class="resources-grid" id="relationships-resources">
+                <div class="resource-card">
+                    <div class="resource-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3>Communication Skills Guide</h3>
+                    <p>Effective communication strategies for healthy relationships</p>
+                    <div class="resource-meta">
+                        <span class="type">Guide</span>
+                        <span class="duration">12 min read</span>
+                        <span class="difficulty">All Levels</span>
+                    </div>
+                    <div class="resource-actions">
+                        <button class="btn btn-primary" onclick="openGuide('communication')">Read Guide</button>
+                        <button class="btn btn-outline" onclick="saveResource(this)">
+                            <i class="fas fa-bookmark"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-icon">
+                        <i class="fas fa-heart-broken"></i>
+                    </div>
+                    <h3>Setting Healthy Boundaries</h3>
+                    <p>Learn to establish and maintain healthy personal boundaries</p>
+                    <div class="resource-meta">
+                        <span class="type">Workshop</span>
+                        <span class="duration">20 min</span>
+                        <span class="difficulty">Intermediate</span>
+                    </div>
+                    <div class="resource-actions">
+                        <button class="btn btn-primary" onclick="startWorkshop('boundaries')">Start Workshop</button>
+                        <button class="btn btn-outline" onclick="saveResource(this)">
+                            <i class="fas fa-bookmark"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Resources -->
+    <section class="featured-resources">
+        <div class="container">
+            <h2 class="section-title">Featured This Week</h2>
+            <div class="featured-grid">
+                <div class="featured-card">
+                    <div class="featured-badge">New</div>
+                    <h3>Mental Health First Aid</h3>
+                    <p>Learn how to recognize and respond to mental health crises</p>
+                    <button class="btn btn-primary">Learn More</button>
+                </div>
+                <div class="featured-card">
+                    <div class="featured-badge">Popular</div>
+                    <h3>Stress-Free Study Techniques</h3>
+                    <p>Evidence-based methods to study effectively without burnout</p>
+                    <button class="btn btn-primary">Start Learning</button>
+                </div>
+                <div class="featured-card">
+                    <div class="featured-badge">Updated</div>
+                    <h3>Building Resilience</h3>
+                    <p>Develop mental resilience to bounce back from challenges</p>
+                    <button class="btn btn-primary">Begin Journey</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Emergency Support -->
+    <section class="emergency-section">
+        <div class="container">
+            <div class="emergency-content">
+                <div class="emergency-icon">
+                    <i class="fas fa-phone-alt"></i>
+                </div>
+                <h2>Need Immediate Help?</h2>
+                <p>If you're experiencing a mental health crisis, please reach out immediately.</p>
+                <div class="emergency-contacts">
+                    <div class="contact-item">
+                        <strong>National Crisis Helpline:</strong>
+                        <a href="tel:9152987821" class="emergency-number">9152987821</a>
+                        <span>(Vandrevala Foundation - 24/7)</span>
+                    </div>
+                </div>
+                <a href="emergency.html" class="btn btn-danger btn-large">Get Emergency Support</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="assessment.html">Assessment</a></li>
+                        <li><a href="forum.html">Community</a></li>
+                        <li><a href="chat.html">AI Support</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Resource Categories</h3>
+                    <ul>
+                        <li><a href="#" onclick="showCategory('stress')">Stress Management</a></li>
+                        <li><a href="#" onclick="showCategory('anxiety')">Anxiety Help</a></li>
+                        <li><a href="#" onclick="showCategory('sleep')">Sleep Hygiene</a></li>
+                        <li><a href="#" onclick="showCategory('mindfulness')">Mindfulness</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Need Help Now?</h3>
+                    <p><strong>India Helpline:</strong> 9152987821</p>
+                    <a href="emergency.html" class="help-link">Emergency Support</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 CalmCloud | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        function showCategory(category) {
+            console.log('Switching to category:', category);
+            
+            // Hide all resource grids
+            document.querySelectorAll('.resources-grid').forEach(grid => {
+                grid.classList.remove('active');
+                grid.style.display = 'none';
+            });
+            
+            // Remove active class from all tabs
+            document.querySelectorAll('.tab-btn').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected category
+            const targetGrid = document.getElementById(category + '-resources');
+            const targetTab = document.querySelector(`[data-category="${category}"]`);
+            
+            console.log('Target grid:', targetGrid);
+            console.log('Target tab:', targetTab);
+            
+            if (targetGrid) {
+                targetGrid.classList.add('active');
+                targetGrid.style.display = 'grid';
+            }
+            if (targetTab) {
+                targetTab.classList.add('active');
+            }
+        }
+
+        // Initialize the page with stress management category active
+        document.addEventListener('DOMContentLoaded', function() {
+            // Ensure all grids are hidden first
+            document.querySelectorAll('.resources-grid').forEach(grid => {
+                grid.classList.remove('active');
+            });
+            
+            // Remove active from all tabs
+            document.querySelectorAll('.tab-btn').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show stress category by default
+            showCategory('stress');
+        });
+
+        function saveResource(button) {
+            const icon = button.querySelector('i');
+            if (icon.classList.contains('fas')) {
+                icon.classList.remove('fas');
+                icon.classList.add('far');
+                button.title = 'Remove from saved';
+            } else {
+                icon.classList.remove('far');
+                icon.classList.add('fas');
+                button.title = 'Save resource';
+            }
+        }
+
+        function startBreathingExercise() {
+            alert('Starting 5-minute breathing exercise...');
+        }
+
+        function playAudio(type) {
+            alert(`Playing ${type} audio guide...`);
+        }
+
+        function openGuide(type) {
+            alert(`Opening ${type} guide...`);
+        }
+
+        function playVideo(type) {
+            alert(`Playing ${type} video...`);
+        }
+
+        function startGrounding() {
+            alert('Starting 5-4-3-2-1 grounding exercise...');
+        }
+
+        function openArticle(type) {
+            alert(`Opening ${type} article...`);
+        }
+
+        function openChecklist(type) {
+            alert(`Opening ${type} checklist...`);
+        }
+
+        function startWorkshop(type) {
+            alert(`Starting ${type} workshop...`);
+        }
+
+        function openToolkit(type) {
+            alert(`Opening ${type} toolkit...`);
+        }
+
+        function startMindfulWalk() {
+            alert('Starting mindful walking guide...');
+        }
+    </script>
+</body>
+</html>

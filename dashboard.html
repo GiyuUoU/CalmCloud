@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - CalmCloud</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <nav class="dashboard-sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-brain"></i>
+                    <span>CalmCloud</span>
+                </div>
+            </div>
+            
+            <ul class="sidebar-menu">
+                <li class="menu-item active">
+                    <a href="#overview" onclick="showSection('overview')">
+                        <i class="fas fa-home"></i>
+                        <span>Overview</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="#appointments" onclick="showSection('appointments')">
+                        <i class="fas fa-calendar"></i>
+                        <span>Appointments</span>
+                    </a>
+                </li>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="resources.html" class="nav-link">Resources</a></li>
+                    <li><a href="forum.html" class="nav-link">Community</a></li>
+                    <li><a href="assessment.html" class="nav-link">Assessment</a></li>
+                    <li><a href="chat.html" class="nav-link">AI Support</a></li>
+                    <li><a href="login.html" class="nav-link">Logout</a></li>
+                </ul>
+                <li class="menu-item">
+                    <a href="#resources" onclick="showSection('resources')">
+                        <i class="fas fa-book"></i>
+                        <span>Resources</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="#screening" onclick="showSection('screening')">
+                        <i class="fas fa-clipboard-check"></i>
+                        <span>Assessments</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="#chat" onclick="showSection('chat')">
+                        <i class="fas fa-comments"></i>
+                        <span>AI Support</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                <li class="menu-item">
+                    <a href="#forum" onclick="showSection('forum')">
+                        <i class="fas fa-users"></i>
+                        <span>Community</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="#profile" onclick="showSection('profile')">
+                        <i class="fas fa-user"></i>
+                        <span>Profile</span>
+                    </a>
+                </li>
+            </ul>
+            
+            <div class="sidebar-footer">
+                <div class="emergency-button">
+                    <button class="btn btn-danger btn-full" onclick="emergencySupport()">
+                        <i class="fas fa-phone"></i> Emergency Help
+                    </button>
+                </div>
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-details">
+                        <span id="userName">Loading...</span>
+                        <small>Student</small>
+                    </div>
+                    <button class="logout-btn" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+        
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <!-- Overview Section -->
+            <section id="overview-section" class="dashboard-section active">
+                <div class="section-header">
+                    <h1>Welcome Back!</h1>
+                    <p>Here's your mental health journey overview</p>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="appointmentCount">0</h3>
+                            <p>Upcoming Appointments</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-clipboard-list"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="screeningCount">0</h3>
+                            <p>Assessments Completed</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="chatCount">0</h3>
+                            <p>AI Chat Sessions</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="wellnessScore">--</h3>
+                            <p>Wellness Score</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3>Recent Activity</h3>
+                            <button class="btn btn-outline btn-sm">View All</button>
+                        </div>
+                        <div class="activity-list" id="recentActivity">
+                            <!-- Activity items will be loaded here -->
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3>Mood Tracking</h3>
+                            <button class="btn btn-outline btn-sm" onclick="startWellnessCheck()">Add Entry</button>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="moodChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3>Quick Actions</h3>
+                        </div>
+                        <div class="quick-actions">
+                            <button class="action-btn" onclick="startScreening()">
+                                <i class="fas fa-clipboard-check"></i>
+                                <span>Take Assessment</span>
+                            </button>
+                            <button class="action-btn" onclick="openChat()">
+                                <i class="fas fa-robot"></i>
+                                <span>Chat with AI</span>
+                            </button>
+                            <button class="action-btn" onclick="bookAppointment()">
+                                <i class="fas fa-calendar-plus"></i>
+                                <span>Book Appointment</span>
+                            </button>
+                            <button class="action-btn" onclick="joinForum()">
+                                <i class="fas fa-users"></i>
+                                <span>Join Community</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3>Recommended Resources</h3>
+                        </div>
+                        <div class="resource-recommendations" id="recommendedResources">
+                            <!-- Recommended resources will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Appointments Section -->
+            <section id="appointments-section" class="dashboard-section">
+                <div class="section-header">
+                    <h1>Appointments</h1>
+                    <button class="btn btn-primary" onclick="bookAppointment()">
+                        <i class="fas fa-plus"></i> Book New Appointment
+                    </button>
+                </div>
+                
+                <div class="appointments-container">
+                    <div class="appointments-list" id="appointmentsList">
+                        <!-- Appointments will be loaded here -->
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Screening Section -->
+            <section id="screening-section" class="dashboard-section">
+                <div class="section-header">
+                    <h1>Mental Health Assessments</h1>
+                    <button class="btn btn-primary" onclick="startScreening()">
+                        <i class="fas fa-plus"></i> Take New Assessment
+                    </button>
+                </div>
+                
+                <div class="screening-history" id="screeningHistory">
+                    <!-- Screening history will be loaded here -->
+                </div>
+            </section>
+            
+            <!-- Profile Section -->
+            <section id="profile-section" class="dashboard-section">
+                <div class="section-header">
+                    <h1>Profile Settings</h1>
+                </div>
+                
+                <div class="profile-container">
+                    <form class="profile-form" id="profileForm">
+                        <div class="form-group">
+                            <label for="profileFullName">Full Name</label>
+                            <input type="text" id="profileFullName" name="fullName">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="profileEmail">Email</label>
+                            <input type="email" id="profileEmail" name="email" readonly>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="profileCollege">College/University</label>
+                            <input type="text" id="profileCollege" name="collegeName">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="profileDepartment">Department</label>
+                            <input type="text" id="profileDepartment" name="department">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="profileYear">Year of Study</label>
+                            <select id="profileYear" name="yearOfStudy">
+                                <option value="">Select Year</option>
+                                <option value="1">1st Year</option>
+                                <option value="2">2nd Year</option>
+                                <option value="3">3rd Year</option>
+                                <option value="4">4th Year</option>
+                                <option value="5">5th Year</option>
+                                <option value="6">Postgraduate</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="profilePhone">Phone Number</label>
+                            <input type="tel" id="profilePhone" name="phoneNumber">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="profileEmergency">Emergency Contact</label>
+                            <input type="tel" id="profileEmergency" name="emergencyContact">
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">Update Profile</button>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        let currentUser = null;
+        
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuthentication();
+            loadUserProfile();
+            loadDashboardData();
+            initializeMoodChart();
+        });
+        
+        function checkAuthentication() {
+            const token = localStorage.getItem('authToken');
+            if (!token) {
+                window.location.href = 'login.html';
+                return;
+            }
+        }
+        
+        async function loadUserProfile() {
+            try {
+                const response = await fetch('http://localhost:8000/api/users/me', {
+                    headers: {
+                        'Authorization': `Bearer ${localStorage.getItem('authToken')}`
+                    }
+                });
+                
+                const user = await response.json();
+                
+                if (response.ok) {
+                    currentUser = user;
+                    document.getElementById('userName').textContent = user.full_name;
+                    populateProfileForm(user);
+                } else {
+                    console.error('Failed to load user profile');
+                }
+            } catch (error) {
+                console.error('Error loading user profile:', error);
+            }
+        }
+        
+        function populateProfileForm(user) {
+            document.getElementById('profileFullName').value = user.full_name || '';
+            document.getElementById('profileEmail').value = user.email || '';
+            document.getElementById('profileCollege').value = user.college_name || '';
+            document.getElementById('profileDepartment').value = user.department || '';
+            document.getElementById('profileYear').value = user.year_of_study || '';
+            document.getElementById('profilePhone').value = user.phone_number || '';
+            document.getElementById('profileEmergency').value = user.emergency_contact || '';
+        }
+        
+        async function loadDashboardData() {
+            // Load appointments
+            loadAppointments();
+            
+            // Load screening history
+            loadScreeningHistory();
+            
+            // Load recent activity
+            loadRecentActivity();
+            
+            // Load recommended resources
+            loadRecommendedResources();
+        }
+        
+        async function loadAppointments() {
+            try {
+                const response = await fetch('http://localhost:8000/api/appointments/my-appointments', {
+                    headers: {
+                        'Authorization': `Bearer ${localStorage.getItem('authToken')}`
+                    }
+                });
+                
+                const appointments = await response.json();
+                
+                if (response.ok) {
+                    document.getElementById('appointmentCount').textContent = appointments.length;
+                    displayAppointments(appointments);
+                }
+            } catch (error) {
+                console.error('Error loading appointments:', error);
+            }
+        }
+        
+        async function loadScreeningHistory() {
+            try {
+                const response = await fetch('http://localhost:8000/api/screening/my-results', {
+                    headers: {
+                        'Authorization': `Bearer ${localStorage.getItem('authToken')}`
+                    }
+                });
+                
+                const screenings = await response.json();
+                
+                if (response.ok) {
+                    document.getElementById('screeningCount').textContent = screenings.length;
+                    displayScreeningHistory(screenings);
+                }
+            } catch (error) {
+                console.error('Error loading screening history:', error);
+            }
+        }
+        
+        function displayAppointments(appointments) {
+            const container = document.getElementById('appointmentsList');
+            
+            if (appointments.length === 0) {
+                container.innerHTML = '<p class="empty-state">No appointments scheduled</p>';
+                return;
+            }
+            
+            container.innerHTML = appointments.map(appointment => `
+                <div class="appointment-card">
+                    <div class="appointment-info">
+                        <h4>Counseling Session</h4>
+                        <p><i class="fas fa-calendar"></i> ${new Date(appointment.appointment_date).toLocaleDateString()}</p>
+                        <p><i class="fas fa-clock"></i> ${new Date(appointment.appointment_date).toLocaleTimeString()}</p>
+                        <span class="status ${appointment.status}">${appointment.status}</span>
+                    </div>
+                    <div class="appointment-actions">
+                        <button class="btn btn-outline btn-sm">Reschedule</button>
+                        <button class="btn btn-danger btn-sm">Cancel</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function displayScreeningHistory(screenings) {
+            const container = document.getElementById('screeningHistory');
+            
+            if (screenings.length === 0) {
+                container.innerHTML = '<p class="empty-state">No assessments completed yet</p>';
+                return;
+            }
+            
+            container.innerHTML = screenings.map(screening => `
+                <div class="screening-card">
+                    <div class="screening-info">
+                        <h4>${screening.screening_type}</h4>
+                        <p>Score: ${screening.total_score}</p>
+                        <p>Severity: <span class="severity ${screening.severity_level.toLowerCase()}">${screening.severity_level}</span></p>
+                        <p><i class="fas fa-calendar"></i> ${new Date(screening.created_at).toLocaleDateString()}</p>
+                    </div>
+                    <div class="screening-actions">
+                        <button class="btn btn-outline btn-sm" onclick="viewScreeningDetails(${screening.id})">View Details</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function loadRecentActivity() {
+            const activities = [
+                { type: 'screening', text: 'Completed PHQ-9 assessment', time: '2 hours ago' },
+                { type: 'chat', text: 'Started AI chat session', time: '1 day ago' },
+                { type: 'appointment', text: 'Booked counseling appointment', time: '3 days ago' }
+            ];
+            
+            const container = document.getElementById('recentActivity');
+            container.innerHTML = activities.map(activity => `
+                <div class="activity-item">
+                    <div class="activity-icon">
+                        <i class="fas fa-${activity.type === 'screening' ? 'clipboard-check' : activity.type === 'chat' ? 'comments' : 'calendar'}"></i>
+                    </div>
+                    <div class="activity-content">
+                        <p>${activity.text}</p>
+                        <small>${activity.time}</small>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function loadRecommendedResources() {
+            const resources = [
+                { title: '5-Minute Breathing Exercise', type: 'Exercise' },
+                { title: 'Managing Exam Anxiety', type: 'Guide' },
+                { title: 'Sleep Hygiene Tips', type: 'Article' }
+            ];
+            
+            const container = document.getElementById('recommendedResources');
+            container.innerHTML = resources.map(resource => `
+                <div class="resource-item">
+                    <h5>${resource.title}</h5>
+                    <span class="resource-type">${resource.type}</span>
+                    <button class="btn btn-outline btn-sm">View</button>
+                </div>
+            `).join('');
+        }
+        
+        function initializeMoodChart() {
+            const ctx = document.getElementById('moodChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                    datasets: [{
+                        label: 'Mood Score',
+                        data: [6, 7, 5, 8, 6, 7, 8],
+                        borderColor: '#007bff',
+                        backgroundColor: 'rgba(0, 123, 255, 0.1)',
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 10
+                        }
+                    }
+                }
+            });
+        }
+        
+        function showSection(sectionName) {
+            // Hide all sections
+            document.querySelectorAll('.dashboard-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Remove active class from all menu items
+            document.querySelectorAll('.menu-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(`${sectionName}-section`).classList.add('active');
+            
+            // Add active class to selected menu item
+            event.target.closest('.menu-item').classList.add('active');
+        }
+        
+        // Navigation functions
+        function startScreening() {
+            window.location.href = 'screening.html';
+        }
+        
+        function openChat() {
+            window.location.href = 'chat.html';
+        }
+        
+        function bookAppointment() {
+            window.location.href = 'appointments.html';
+        }
+        
+        function joinForum() {
+            window.location.href = 'forum.html';
+        }
+        
+        function startWellnessCheck() {
+            window.location.href = 'screening.html?type=wellness';
+        }
+        
+        function emergencySupport() {
+            window.location.href = 'emergency.html';
+        }
+        
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('authToken');
+                window.location.href = 'login.html';
+            }
+        }
+        
+        // Profile form submission
+        document.getElementById('profileForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const updateData = {};
+            
+            for (let [key, value] of formData.entries()) {
+                if (value) updateData[key] = value;
+            }
+            
+            try {
+                const response = await fetch('http://localhost:8000/api/users/profile', {
+                    method: 'PUT',
+                    headers: {
+                        'Authorization': `Bearer ${localStorage.getItem('authToken')}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(updateData)
+                });
+                
+                if (response.ok) {
+                    alert('Profile updated successfully!');
+                    loadUserProfile();
+                } else {
+                    alert('Failed to update profile');
+                }
+            } catch (error) {
+                console.error('Error updating profile:', error);
+                alert('Failed to update profile');
+            }
+        });
+    </script>
+</body>
+</html>

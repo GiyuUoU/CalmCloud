@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Support - CalmCloud</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="emergency-container">
+        <div class="emergency-header">
+            <div class="logo">
+                <i class="fas fa-brain"></i>
+                <span>CalmCloud</span>
+            </div>
+            <div class="emergency-title">
+                <i class="fas fa-exclamation-triangle"></i>
+                <h1>Emergency Mental Health Support</h1>
+            </div>
+        </div>
+
+        <div class="emergency-content">
+            <div class="crisis-warning">
+                <div class="warning-icon">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <div class="warning-text">
+                    <h2>You Are Not Alone</h2>
+                    <p>If you're experiencing thoughts of self-harm, suicide, or are in immediate danger, please reach out for help right now.</p>
+                </div>
+            </div>
+
+            <div class="emergency-contacts">
+                <h3>Immediate Help Available</h3>
+                
+                <div class="contact-grid">
+                    <div class="contact-card priority">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <div class="contact-info">
+                            <h4>National Crisis Helpline</h4>
+                            <p class="contact-number">9152987821</p>
+                            <p class="contact-details">Vandrevala Foundation - 24/7 Free Support</p>
+                            <div class="contact-actions">
+                                <a href="tel:9152987821" class="btn btn-danger">Call Now</a>
+                                <a href="sms:9152987821" class="btn btn-outline">Text</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-hospital"></i>
+                        </div>
+                        <div class="contact-info">
+                            <h4>Emergency Services</h4>
+                            <p class="contact-number">108</p>
+                            <p class="contact-details">National Emergency Number - Medical Emergency</p>
+                            <div class="contact-actions">
+                                <a href="tel:108" class="btn btn-danger">Call 108</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <div class="contact-info">
+                            <h4>Campus Counseling Center</h4>
+                            <p class="contact-number">+91 123 456 7890</p>
+                            <p class="contact-details">Mon-Fri, 9 AM - 6 PM</p>
+                            <div class="contact-actions">
+                                <a href="tel:+911234567890" class="btn btn-primary">Call Campus</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <div class="contact-info">
+                            <h4>Crisis Text Line</h4>
+                            <p class="contact-number">Text "HELLO" to 741741</p>
+                            <p class="contact-details">24/7 Crisis Support via Text</p>
+                            <div class="contact-actions">
+                                <a href="sms:741741?body=HELLO" class="btn btn-secondary">Send Text</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="immediate-resources">
+                <h3>Immediate Coping Strategies</h3>
+                
+                <div class="coping-strategies">
+                    <div class="strategy-card">
+                        <div class="strategy-icon">
+                            <i class="fas fa-wind"></i>
+                        </div>
+                        <h4>Breathing Exercise</h4>
+                        <p>Breathe in for 4 counts, hold for 4, exhale for 6. Repeat 5 times.</p>
+                        <button class="btn btn-outline" onclick="startBreathingExercise()">Start Exercise</button>
+                    </div>
+
+                    <div class="strategy-card">
+                        <div class="strategy-icon">
+                            <i class="fas fa-hand-paper"></i>
+                        </div>
+                        <h4>5-4-3-2-1 Grounding</h4>
+                        <p>Name 5 things you see, 4 you can touch, 3 you hear, 2 you smell, 1 you taste.</p>
+                        <button class="btn btn-outline" onclick="startGrounding()">Try Now</button>
+                    </div>
+
+                    <div class="strategy-card">
+                        <div class="strategy-icon">
+                            <i class="fas fa-music"></i>
+                        </div>
+                        <h4>Calming Sounds</h4>
+                        <p>Listen to soothing sounds to help reduce anxiety and stress.</p>
+                        <button class="btn btn-outline" onclick="playCalmingSounds()">Play Sounds</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="safety-plan">
+                <h3>Create Your Safety Plan</h3>
+                <div class="safety-form">
+                    <div class="form-group">
+                        <label>Warning Signs (What tells you that you might be in crisis?):</label>
+                        <textarea placeholder="e.g., feeling hopeless, isolated, angry..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Coping Strategies (What helps you feel better?):</label>
+                        <textarea placeholder="e.g., listening to music, calling a friend, taking a walk..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Support People (Who can you contact?):</label>
+                        <textarea placeholder="Name and phone number of trusted people..."></textarea>
+                    </div>
+                    
+                    <button class="btn btn-primary">Save Safety Plan</button>
+                </div>
+            </div>
+
+            <div class="additional-resources">
+                <h3>Additional Support Resources</h3>
+                
+                <div class="resource-list">
+                    <div class="resource-item">
+                        <i class="fas fa-globe"></i>
+                        <div class="resource-content">
+                            <h4>National Suicide Prevention Lifeline</h4>
+                            <p>Website: <a href="https://suicidepreventionlifeline.org" target="_blank">suicidepreventionlifeline.org</a></p>
+                        </div>
+                    </div>
+                    
+                    <div class="resource-item">
+                        <i class="fas fa-heart"></i>
+                        <div class="resource-content">
+                            <h4>AASRA (Association for Suicide Prevention)</h4>
+                            <p>Phone: 91-22-27546669 | Email: aasrahelpline@yahoo.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="resource-item">
+                        <i class="fas fa-phone"></i>
+                        <div class="resource-content">
+                            <h4>Sneha India</h4>
+                            <p>Phone: 044-24640050 | 24/7 Emotional Support</p>
+                        </div>
+                    </div>
+                    
+                    <div class="resource-item">
+                        <i class="fas fa-comments"></i>
+                        <div class="resource-content">
+                            <h4>iCall Psychosocial Helpline</h4>
+                            <p>Phone: 9152987821 | Mon-Sat, 8 AM - 10 PM</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="return-actions">
+                <h3>When You're Ready</h3>
+                <div class="action-buttons">
+                    <button class="btn btn-primary" onclick="window.location.href='chat.html'">
+                        <i class="fas fa-robot"></i> Talk to AI Support
+                    </button>
+                    <button class="btn btn-secondary" onclick="window.location.href='appointments.html'">
+                        <i class="fas fa-calendar"></i> Schedule Counseling
+                    </button>
+                    <button class="btn btn-outline" onclick="window.location.href='dashboard.html'">
+                        <i class="fas fa-home"></i> Return to Dashboard
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Breathing Exercise Modal -->
+    <div id="breathingModal" class="modal-overlay" style="display: none;">
+        <div class="modal-content breathing-modal">
+            <div class="modal-header">
+                <h3>Breathing Exercise</h3>
+                <button class="modal-close" onclick="closeBreathingExercise()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="breathing-circle" id="breathingCircle">
+                    <div class="breathing-text" id="breathingText">Get Ready</div>
+                </div>
+                <div class="breathing-controls">
+                    <button class="btn btn-primary" id="breathingStart" onclick="startBreathing()">Start</button>
+                    <button class="btn btn-outline" id="breathingStop" onclick="stopBreathing()" style="display: none;">Stop</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let breathingInterval;
+        let breathingPhase = 0; // 0: inhale, 1: hold, 2: exhale
+        let breathingCycle = 0;
+
+        function startBreathingExercise() {
+            document.getElementById('breathingModal').style.display = 'flex';
+        }
+
+        function closeBreathingExercise() {
+            document.getElementById('breathingModal').style.display = 'none';
+            stopBreathing();
+        }
+
+        function startBreathing() {
+            document.getElementById('breathingStart').style.display = 'none';
+            document.getElementById('breathingStop').style.display = 'inline-block';
+            
+            breathingPhase = 0;
+            breathingCycle = 0;
+            
+            breathingInterval = setInterval(() => {
+                const circle = document.getElementById('breathingCircle');
+                const text = document.getElementById('breathingText');
+                
+                switch(breathingPhase) {
+                    case 0: // Inhale
+                        text.textContent = 'Breathe In';
+                        circle.style.transform = 'scale(1.5)';
+                        setTimeout(() => {
+                            breathingPhase = 1;
+                        }, 4000);
+                        break;
+                    case 1: // Hold
+                        text.textContent = 'Hold';
+                        setTimeout(() => {
+                            breathingPhase = 2;
+                        }, 4000);
+                        break;
+                    case 2: // Exhale
+                        text.textContent = 'Breathe Out';
+                        circle.style.transform = 'scale(1)';
+                        setTimeout(() => {
+                            breathingPhase = 0;
+                            breathingCycle++;
+                            if (breathingCycle >= 5) {
+                                stopBreathing();
+                                text.textContent = 'Great Job!';
+                            }
+                        }, 6000);
+                        break;
+                }
+            }, 100);
+        }
+
+        function stopBreathing() {
+            if (breathingInterval) {
+                clearInterval(breathingInterval);
+            }
+            document.getElementById('breathingStart').style.display = 'inline-block';
+            document.getElementById('breathingStop').style.display = 'none';
+            document.getElementById('breathingCircle').style.transform = 'scale(1)';
+            document.getElementById('breathingText').textContent = 'Get Ready';
+        }
+
+        function startGrounding() {
+            alert('5-4-3-2-1 Grounding Technique:\n\n' +
+                  '5 things you can SEE around you\n' +
+                  '4 things you can TOUCH\n' +
+                  '3 things you can HEAR\n' +
+                  '2 things you can SMELL\n' +
+                  '1 thing you can TASTE\n\n' +
+                  'Take your time with each step.');
+        }
+
+        function playCalmingSounds() {
+            // In a real implementation, this would play actual calming sounds
+            alert('Calming sounds feature would be implemented here with audio files for:\n\n' +
+                  '• Ocean waves\n' +
+                  '• Rain sounds\n' +
+                  '• Forest ambience\n' +
+                  '• White noise\n' +
+                  '• Meditation music');
+        }
+
+        // Add emergency contact quick access
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey && e.key === 'e') {
+                // Ctrl+E for emergency call
+                if (confirm('Call emergency helpline now?')) {
+                    window.location.href = 'tel:9152987821';
+                }
+            }
+        });
+    </script>
+</body>
+</html>

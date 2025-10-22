@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Mental Health Support - CalmCloud</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="chat-container">
+        <div class="chat-sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-brain"></i>
+                    <span>CalmCloud</span>
+                </div>
+                <button class="new-chat-btn" onclick="startNewChat()">
+                    <i class="fas fa-plus"></i> New Chat
+                </button>
+            </div>
+            
+            <div class="chat-sessions" id="chatSessions">
+                <!-- Chat sessions will be loaded here -->
+            </div>
+            
+            <div class="sidebar-footer">
+                <div class="emergency-button">
+                    <button class="btn btn-danger btn-full" onclick="emergencySupport()">
+                        <i class="fas fa-phone"></i> Emergency Help
+                    </button>
+                </div>
+                <div class="quick-links">
+                    <a href="index.html"><i class="fas fa-home"></i> Home</a>
+                    <a href="assessment.html"><i class="fas fa-clipboard-check"></i> Assessment</a>
+                    <a href="forum.html"><i class="fas fa-users"></i> Community</a>
+                    <a href="resources.html"><i class="fas fa-book"></i> Resources</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="chat-main">
+            <div class="chat-header">
+                <div class="chat-info">
+                    <div class="chat-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="chat-details">
+                        <h3>CalmCloud AI Assistant</h3>
+                        <span class="status online">Available 24/7</span>
+                    </div>
+                </div>
+                <div class="chat-actions">
+                    <button class="btn btn-outline" onclick="clearChat()">
+                        <i class="fas fa-trash"></i> Clear Chat
+                    </button>
+                    <button class="btn btn-outline" onclick="exportChat()">
+                        <i class="fas fa-download"></i> Export
+                    </button>
+                </div>
+            </div>
+            
+            <div class="chat-messages" id="chatMessages">
+                <div class="welcome-message">
+                    <div class="message ai-message">
+                        <div class="message-avatar">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="message-content">
+                            <p>Hello! I'm your CalmCloud AI assistant. I'm here to provide mental health support, coping strategies, and guidance whenever you need it.</p>
+                            <p>How are you feeling today? You can share anything that's on your mind.</p>
+                        </div>
+                        <div class="message-time">Just now</div>
+                    </div>
+                    
+                    <div class="quick-responses">
+                        <h4>Quick responses:</h4>
+                        <div class="response-buttons">
+                            <button class="quick-btn" onclick="sendQuickMessage('I\'m feeling anxious')">I'm feeling anxious</button>
+                            <button class="quick-btn" onclick="sendQuickMessage('I\'m stressed about exams')">I'm stressed about exams</button>
+                            <button class="quick-btn" onclick="sendQuickMessage('I\'m having trouble sleeping')">I'm having trouble sleeping</button>
+                            <button class="quick-btn" onclick="sendQuickMessage('I feel lonely')">I feel lonely</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="chat-input-area">
+                <div class="typing-indicator" id="typingIndicator" style="display: none;">
+                    <div class="typing-dots">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                    <span>AI is typing...</span>
+                </div>
+                
+                <div class="input-container">
+                    <textarea 
+                        id="messageInput" 
+                        placeholder="Type your message here... Press Enter to send"
+                        rows="1"
+                        onkeypress="handleKeyPress(event)"
+                    ></textarea>
+                    <button class="send-btn" onclick="sendMessage()">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+                
+                <div class="input-footer">
+                    <small>Your conversations are confidential and secure. If you're in crisis, please contact emergency services.</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentSessionId = null;
+        let isTyping = false;
+
+        // Initialize chat
+        document.addEventListener('DOMContentLoaded', function() {
+            startNewChat();
+            loadChatSessions();
+            
+            // Auto-resize textarea
+            const textarea = document.getElementById('messageInput');
+            textarea.addEventListener('input', function() {
+                this.style.height = 'auto';
+                this.style.height = Math.min(this.scrollHeight, 120) + 'px';
+            });
+        });
+
+        async function startNewChat() {
+            try {
+                const response = await fetch('http://localhost:8000/api/chat/start-session', {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${localStorage.getItem('authToken')}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    currentSessionId = data.session_id;
+                    clearChatMessages();
+                    showWelcomeMessage();
+                } else {
+                    console.error('Failed to start new chat session');
+                }
+            } catch (error) {
+                console.error('Error starting new chat:', error);
+            }
+        }
+
+        async function loadChatSessions() {
+            try {
+                const response = await fetch('http://localhost:8000/api/chat/sessions', {
+                    headers: {
+                        'Authorization': `Bearer ${localStorage.getItem('authToken')}`
+                    }
+                });
+                
+                const sessions = await response.json();
+                
+                const sessionsContainer = document.getElementById('chatSessions');
+                sessionsContainer.innerHTML = sessions.map(session => `
+                    <div class="session-item ${session.session_id === currentSessionId ? 'active' : ''}" 
+                         onclick="loadChatSession('${session.session_id}')">
+                        <div class="session-info">
+                            <div class="session-title">Chat Session</div>
+                            <div class="session-date">${new Date(session.created_at).toLocaleDateString()}</div>
+                        </div>
+                        <div class="session-preview">
+                            ${session.messages.length > 0 ? session.messages[session.messages.length - 1].message.substring(0, 50) + '...' : 'New conversation'}
+                        </div>
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error('Error loading chat sessions:', error);
+            }
+        }
+
+        async function loadChatSession(sessionId) {
+            try {
+                const response = await fetch(`http://localhost:8000/api/chat/sessions/${sessionId}`, {
+                    headers: {
+                        'Authorization': `Bearer ${localStorage.getItem('authToken')}`
+                    }
+                });
+                
+                const session = await response.json();
+                
+                if (response.ok) {
+                    currentSessionId = sessionId;
+                    displayChatHistory(session.messages);
+                    loadChatSessions(); // Refresh to update active state
+                }
+            } catch (error) {
+                console.error('Error loading chat session:', error);
+            }
+        }
+
+        function displayChatHistory(messages) {
+            const messagesContainer = document.getElementById('chatMessages');
+            messagesContainer.innerHTML = '';
+            
+            messages.forEach(message => {
+                addMessageToChat(message.message, message.is_user, new Date(message.timestamp));
+            });
+            
+            scrollToBottom();
+        }
+
+        function handleKeyPress(event) {
+            if (event.key === 'Enter' && !event.shiftKey) {
+                event.preventDefault();
+                sendMessage();
+            }
+        }
+
+        async function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const message = input.value.trim();
+            
+            if (!message || isTyping) return;
+            
+            // Add user message to chat
+            addMessageToChat(message, true);
+            input.value = '';
+            input.style.height = 'auto';
+            
+            // Show typing indicator
+            showTypingIndicator();
+            
+            try {
+                const response = await fetch(`http://localhost:8000/api/chat/sessions/${currentSessionId}/message`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${localStorage.getItem('authToken')}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ message })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    // Add AI response to chat
+                    setTimeout(() => {
+                        hideTypingIndicator();
+                        addMessageToChat(data.ai_response.message, false);
+                    }, 1000); // Simulate typing delay
+                } else {
+                    hideTypingIndicator();
+                    addMessageToChat('Sorry, I encountered an error. Please try again.', false);
+                }
+            } catch (error) {
+                console.error('Error sending message:', error);
+                hideTypingIndicator();
+                addMessageToChat('Sorry, I encountered an error. Please try again.', false);
+            }
+        }
+
+        function sendQuickMessage(message) {
+            document.getElementById('messageInput').value = message;
+            sendMessage();
+        }
+
+        function addMessageToChat(message, isUser, timestamp = new Date()) {
+            const messagesContainer = document.getElementById('chatMessages');
+            
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isUser ? 'user-message' : 'ai-message'}`;
+            
+            messageDiv.innerHTML = `
+                ${!isUser ? '<div class="message-avatar"><i class="fas fa-robot"></i></div>' : ''}
+                <div class="message-content">
+                    <p>${message.replace(/\n/g, '<br>')}</p>
+                </div>
+                <div class="message-time">${timestamp.toLocaleTimeString()}</div>
+            `;
+            
+            // Remove welcome message if it exists
+            const welcomeMessage = messagesContainer.querySelector('.welcome-message');
+            if (welcomeMessage && isUser) {
+                welcomeMessage.remove();
+            }
+            
+            messagesContainer.appendChild(messageDiv);
+            scrollToBottom();
+        }
+
+        function showWelcomeMessage() {
+            const messagesContainer = document.getElementById('chatMessages');
+            messagesContainer.innerHTML = `
+                <div class="welcome-message">
+                    <div class="message ai-message">
+                        <div class="message-avatar">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="message-content">
+                            <p>Hello! I'm your CalmCloud AI assistant. I'm here to provide mental health support, coping strategies, and guidance whenever you need it.</p>
+                            <p>How are you feeling today? You can share anything that's on your mind.</p>
+                        </div>
+                        <div class="message-time">Just now</div>
+                    </div>
+                    
+                    <div class="quick-responses">
+                        <h4>Quick responses:</h4>
+                        <div class="response-buttons">
+                            <button class="quick-btn" onclick="sendQuickMessage('I\'m feeling anxious')">I'm feeling anxious</button>
+                            <button class="quick-btn" onclick="sendQuickMessage('I\'m stressed about exams')">I'm stressed about exams</button>
+                            <button class="quick-btn" onclick="sendQuickMessage('I\'m having trouble sleeping')">I'm having trouble sleeping</button>
+                            <button class="quick-btn" onclick="sendQuickMessage('I feel lonely')">I feel lonely</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function showTypingIndicator() {
+            isTyping = true;
+            document.getElementById('typingIndicator').style.display = 'flex';
+            scrollToBottom();
+        }
+
+        function hideTypingIndicator() {
+            isTyping = false;
+            document.getElementById('typingIndicator').style.display = 'none';
+        }
+
+        function scrollToBottom() {
+            const messagesContainer = document.getElementById('chatMessages');
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function clearChatMessages() {
+            document.getElementById('chatMessages').innerHTML = '';
+        }
+
+        function clearChat() {
+            if (confirm('Are you sure you want to clear this chat? This action cannot be undone.')) {
+                clearChatMessages();
+                showWelcomeMessage();
+            }
+        }
+
+        function exportChat() {
+            const messages = document.querySelectorAll('.message');
+            let chatText = 'CalmCloud Chat Export\n' + '='.repeat(30) + '\n\n';
+            
+            messages.forEach(message => {
+                const isUser = message.classList.contains('user-message');
+                const content = message.querySelector('.message-content p').textContent;
+                const time = message.querySelector('.message-time').textContent;
+                
+                chatText += `[${time}] ${isUser ? 'You' : 'AI Assistant'}: ${content}\n\n`;
+            });
+            
+            const blob = new Blob([chatText], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `calmcloud-chat-${new Date().toISOString().split('T')[0]}.txt`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function emergencySupport() {
+            window.location.href = 'emergency.html';
+        }
+    </script>
+</body>
+</html>
