@@ -1,14 +1,14 @@
-# CalmCloud - Digital Psychological Intervention System
+# CareBridge - Digital Psychological Intervention System
 
 A comprehensive mental health platform designed for college students, addressing the critical gap in mental health support through evidence-based digital interventions.
 
-## 🎯 Problem Statement (SIH)
+## Problem Statement (SIH)
 
 **Context:** Mental health issues among college students have significantly increased, including anxiety, depression, burnout, sleep disorders, academic stress, and social isolation. There's a major gap in availability, accessibility, and stigma-free delivery of mental health support in higher education institutions.
 
-**Solution:** CalmCloud provides a scalable, culturally-sensitive digital psychological intervention system with AI-guided support, professional counseling integration, peer communities, and comprehensive analytics.
+**Solution:** CareBridge provides a scalable, culturally-sensitive digital psychological intervention system with AI-guided support, professional counseling integration, peer communities, and comprehensive analytics.
 
-## 🚀 Features
+##  Features
 
 ### Core Capabilities
 - **AI-Guided First-Aid Support**: 24/7 interactive chatbot with coping strategies and professional referrals
@@ -25,7 +25,7 @@ A comprehensive mental health platform designed for college students, addressing
 - **Stigma-free Access**: Anonymous participation options
 - **Real-time Analytics**: Data-driven insights for administrators
 
-## 🏗️ Architecture
+##  Architecture
 
 ### Backend (FastAPI)
 ```
@@ -59,7 +59,7 @@ backend/
 └── app.js              # Frontend functionality
 ```
 
-## 🛠️ Installation & Setup
+##  Installation & Setup
 
 ### Prerequisites
 - Python 3.8+
@@ -70,7 +70,7 @@ backend/
 1. **Clone the repository**
    ```bash
    git clone <repository-url>
-   cd CalmCloud
+   cd CareBridge
    ```
 
 2. **Create virtual environment**
@@ -118,7 +118,7 @@ backend/
    - Backend API: http://localhost:8000
    - API Documentation: http://localhost:8000/docs
 
-## 📊 Database Schema
+##  Database Schema
 
 ### Core Models
 - **User**: Student/counselor profiles with role-based access
@@ -129,7 +129,7 @@ backend/
 - **Resource**: Educational content management
 - **Analytics**: System usage metrics
 
-## 🔐 Security Features
+##  Security Features
 
 - **JWT Authentication**: Secure token-based authentication
 - **Password Hashing**: Bcrypt encryption for user passwords
@@ -137,7 +137,7 @@ backend/
 - **Data Anonymization**: Privacy-preserving analytics
 - **Confidential Sessions**: Encrypted chat and assessment data
 
-## 🎨 UI/UX Design
+##  UI/UX Design
 
 ### Design Principles
 - **Accessibility First**: WCAG 2.1 compliant interface
@@ -153,7 +153,7 @@ backend/
 - Real-time chat experience
 - Comprehensive dashboard views
 
-## 🧪 Testing
+##  Testing
 
 ### Manual Testing Checklist
 - [ ] User registration and authentication
@@ -176,12 +176,12 @@ curl -X POST "http://localhost:8000/api/auth/login" \
 curl -X GET "http://localhost:8000/api/screening/phq9/questions"
 ```
 
-## 🚀 Deployment
+##  Deployment
 
 ### Production Setup
 1. **Environment Variables**
    ```bash
-   DATABASE_URL=postgresql://user:pass@localhost/calmcloud_prod
+   DATABASE_URL=postgresql://user:pass@localhost/CareBridge_prod
    SECRET_KEY=your-production-secret-key
    ENVIRONMENT=production
    DEBUG=False
@@ -203,7 +203,7 @@ curl -X GET "http://localhost:8000/api/screening/phq9/questions"
    gunicorn main:app --workers 4 --worker-class uvicorn.workers.UvicornWorker
    ```
 
-## 📈 Analytics & Monitoring
+##  Analytics & Monitoring
 
 ### Key Metrics
 - User registration and engagement rates
@@ -219,7 +219,7 @@ curl -X GET "http://localhost:8000/api/screening/phq9/questions"
 - Opt-in consent mechanisms
 - Data retention policies
 
-## 🤝 Contributing
+##  Contributing
 
 ### Development Guidelines
 1. Follow PEP 8 for Python code
@@ -235,7 +235,7 @@ curl -X GET "http://localhost:8000/api/screening/phq9/questions"
 - Mobile app development
 - Integration capabilities
 
-## 📞 Support & Resources
+##  Support & Resources
 
 ### Emergency Contacts
 - **National Crisis Helpline**: 9152987821 (Vandrevala Foundation)
@@ -247,11 +247,11 @@ curl -X GET "http://localhost:8000/api/screening/phq9/questions"
 - Issue Tracking: GitHub Issues
 - Community: Discussion forums
 
-## 📄 License
+##  License
 
 This project is developed for the Smart India Hackathon and is intended for educational and social impact purposes.
 
-## 🏆 SIH Impact
+##  SIH Impact
 
 ### Problem Solved
 - Addresses mental health crisis in educational institutions
@@ -274,4 +274,4 @@ This project is developed for the Smart India Hackathon and is intended for educ
 
 ---
 
-**Built with ❤️ for student mental health and well-being**
+**Built with W gang for student mental health and well-being**
